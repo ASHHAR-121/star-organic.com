@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Star Organic - Premium organic spices and grains delivered globally since 1988">
+    <meta name="keywords" content="organic, spices, grains, natural, healthy food">
+    
+    <title>Star Organic - Home</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.png">
+    
+    <!-- ============================================================================
+         EXTERNAL LIBRARIES
+    ============================================================================ -->
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link 
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" 
+        rel="stylesheet" 
+        integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" 
+        crossorigin="anonymous"
+    >
+    
+    <!-- Font Awesome 6.0 -->
+    <link 
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" 
+        rel="stylesheet" 
+        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" 
+        crossorigin="anonymous" 
+        referrerpolicy="no-referrer"
+    >
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link 
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" 
+        rel="stylesheet"
+    >
+    
+    <!-- ============================================================================
+         CUSTOM STYLES
+    ============================================================================ -->
+    
+    <style>
+        /* -------------------------------------------------------------------------
+           CSS VARIABLES
+        ------------------------------------------------------------------------- */
+        :root {
+            /* Color Palette */
+            --primary-color: #1e3a2f;
+            --secondary-color: #27ae60;
+            --accent-color: #d35400;
+            
+            /* Neutral Colors */
+            --light-bg: #f8f5f2;
+            --text-dark: #2c3e50;
+            --white: #ffffff;
+            --danger: #e74c3c;
+            --dark-bg: #111111;
+            
+            /* Typography */
+            --font-primary: 'Poppins', sans-serif;
+            --font-heading: 'Playfair Display', serif;
+            
+            /* Effects */
+            --transition-default: all 0.3s ease;
+            --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 5px 20px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* -------------------------------------------------------------------------
+           BASE STYLES & RESET
+        ------------------------------------------------------------------------- */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: 76px; /* Account for fixed navbar */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1,
+        h2,
+        .navbar-brand {
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        /* Focus Visible for Accessibility */
+        *:focus-visible {
+            outline: 3px solid var(--secondary-color);
+            outline-offset: 2px;
+        }
+
+        /* -------------------------------------------------------------------------
+           NAVIGATION
+        ------------------------------------------------------------------------- */
+        .navbar {
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+            padding: 0.75rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.6rem;
+            color: var(--primary-color) !important;
+            text-decoration: none;
+            transition: var(--transition-default);
+        }
+
+        .navbar-brand i {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+        }
+
+        .navbar-brand:hover {
+            opacity: 0.9;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #333 !important;
+            margin: 0 10px;
+            padding: 0.5rem 0.25rem !important;
+            transition: var(--transition-default);
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link:focus {
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link.active {
+            color: var(--primary-color) !important;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .cart-count {
+            background: var(--danger);
+            color: var(--white);
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            margin-left: 5px;
+            font-weight: 600;
+            display: inline-block;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* -------------------------------------------------------------------------
+           HERO CAROUSEL SECTION
+        ------------------------------------------------------------------------- */
+        .hero-carousel {
+            border-radius: 0 0 50px 50px;
+            overflow: hidden;
+            margin-bottom: 50px;
+        }
+
+        .carousel-item {
+            height: 600px;
+        }
+
+        .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+            filter: brightness(0.7);
+        }
+
+        .carousel-caption {
+            bottom: 20%;
+            z-index: 2;
+        }
+
+        .carousel-caption h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-caption p {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Carousel Controls */
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 5%;
+            z-index: 3;
+        }
+
+        .carousel-indicators button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin: 0 6px;
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .carousel-indicators button.active {
+            background-color: var(--white);
+        }
+
+        /* -------------------------------------------------------------------------
+           BUTTONS
+        ------------------------------------------------------------------------- */
+        .btn-custom {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px 35px;
+            border-radius: 30px;
+            border: 2px solid var(--primary-color);
+            transition: var(--transition-default);
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.95rem;
+        }
+
+        .btn-custom:hover {
+            background-color: transparent;
+            color: var(--white);
+            border-color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-custom:focus {
+            box-shadow: 0 0 0 3px rgba(30, 58, 47, 0.5);
+        }
+
+        /* -------------------------------------------------------------------------
+           CATEGORY CARDS
+        ------------------------------------------------------------------------- */
+        .cat-card {
+            position: relative;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-default);
+            display: block;
+            text-decoration: none;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cat-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .cat-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .cat-title {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-default);
+        }
+
+        .cat-card:hover .cat-title {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* -------------------------------------------------------------------------
+           WHY CHOOSE US SECTION
+        ------------------------------------------------------------------------- */
+        .bg-white {
+            background: var(--white);
+        }
+
+        .feature-icon {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            transition: var(--transition-default);
+        }
+
+        .feature-box:hover .feature-icon {
+            transform: scale(1.1);
+        }
+
+        /* -------------------------------------------------------------------------
+           FOOTER
+        ------------------------------------------------------------------------- */
+        footer {
+            background: var(--dark-bg);
+            color: #aaa;
+            padding: 60px 0 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-family: var(--font-primary);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition-default);
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            background: #333;
+            color: var(--white);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-default);
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-brand {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-family: var(--font-heading);
+        }
+
+        .footer-brand i {
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #222;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* -------------------------------------------------------------------------
+           CART MODAL
+        ------------------------------------------------------------------------- */
+        .modal-content {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: var(--primary-color);
+            color: var(--white);
+            border-bottom: none;
+        }
+
+        .modal-header .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .modal-title {
+            font-family: var(--font-primary);
+            font-weight: 600;
+        }
+
+        /* -------------------------------------------------------------------------
+           RESPONSIVE DESIGN
+        ------------------------------------------------------------------------- */
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                padding-top: 1rem;
+            }
+            
+            .nav-link {
+                margin: 0.25rem 0;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .hero-carousel {
+                border-radius: 0 0 30px 30px;
+            }
+            
+            .carousel-item {
+                height: 400px;
+            }
+            
+            .carousel-caption {
+                bottom: 10%;
+                padding: 0 20px;
+            }
+            
+            .cat-card {
+                height: 200px;
+            }
+            
+            .btn-custom {
+                padding: 10px 25px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .carousel-item {
+                height: 350px;
+            }
+            
+            .cat-title {
+                font-size: 0.95rem;
+                padding: 6px 15px;
+                bottom: 15px;
+                left: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ============================================================================
+         HEADER & NAVIGATION
+    ============================================================================ -->
+    <header>
+        <nav 
+            class="navbar navbar-expand-lg fixed-top" 
+            aria-label="Main navigation"
+        >
+            <div class="container">
+                <!-- Brand Logo -->
+                <a class="navbar-brand" href="index.html">
+                    <i class="fas fa-leaf" aria-hidden="true"></i>
+                    Star Organic
+                </a>
+                
+                <!-- Mobile Toggle Button -->
+                <button 
+                    class="navbar-toggler" 
+                    type="button" 
+                    data-bs-toggle="collapse" 
+                    data-bs-target="#mainNavbar" 
+                    aria-controls="mainNavbar" 
+                    aria-expanded="false" 
+                    aria-label="Toggle navigation menu"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <!-- Navigation Links -->
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html" aria-current="page">
+                                Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="products.html">
+                                Products
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="gallery.html">
+                                Gallery
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">
+                                Query & Contact
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a 
+                                class="nav-link" 
+                                href="#" 
+                                onclick="CartModule.openModal(); return false;" 
+                                aria-label="Open shopping cart"
+                            >
+                                <i class="fas fa-shopping-cart me-1" aria-hidden="true"></i>
+                                Cart
+                                <span id="cartCount" class="cart-count">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================================================
+         MAIN CONTENT
+    ============================================================================ -->
+    <main id="main-content">
+        
+        <!-- -------------------------------------------------------------------------
+             HERO CAROUSEL SECTION
+        ------------------------------------------------------------------------- -->
+        <section class="hero-carousel" aria-label="Featured products carousel">
+            <div 
+                id="heroCarousel" 
+                class="carousel slide carousel-fade" 
+                data-bs-ride="carousel"
+                data-bs-interval="5000"
+            >
+                <!-- Carousel Indicators -->
+                <div class="carousel-indicators">
+                    <button 
+                        type="button" 
+                        data-bs-target="#heroCarousel" 
+                        data-bs-slide-to="0" 
+                        class="active" 
+                        aria-current="true" 
+                        aria-label="Slide 1: Fresh Natural Organic"
+                    ></button>
+                    <button 
+                        type="button" 
+                        data-bs-target="#heroCarousel" 
+                        data-bs-slide-to="1" 
+                        aria-label="Slide 2: Premium Quality"
+                    ></button>
+                    <button 
+                        type="button" 
+                        data-bs-target="#heroCarousel" 
+                        data-bs-slide-to="2" 
+                        aria-label="Slide 3: Global Delivery"
+                    ></button>
+                </div>
+                
+                <!-- Carousel Items -->
+                <div class="carousel-inner">
+                    <!-- Slide 1 -->
+                    <div class="carousel-item active">
+                        <img 
+                            src="images/hero1.jfif" 
+                            class="d-block w-100" 
+                            alt="Organic farm fresh products displayed in wooden crates"
+                            loading="eager"
+                        >
+                        <div class="carousel-caption">
+                            <h1>Fresh - Natural - Organic</h1>
+                            <p>Authentic spices and grains delivered globally since 1988</p>
+                            <a href="products.html" class="btn btn-custom btn-lg">
+                                Shop Now
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 2 -->
+                    <div class="carousel-item">
+                        <img 
+                            src="images/hero2.jfif" 
+                            class="d-block w-100" 
+                            alt="Premium quality organic products in eco-friendly packaging"
+                            loading="lazy"
+                        >
+                        <div class="carousel-caption">
+                            <h1>Premium Quality Guaranteed</h1>
+                            <p>Sourced directly from certified organic farms worldwide</p>
+                            <a href="products.html" class="btn btn-custom btn-lg">
+                                Explore Products
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 3 -->
+                    <div class="carousel-item">
+                        <img 
+                            src="images/hero3.jfif" 
+                            class="d-block w-100" 
+                            alt="Global delivery of organic products worldwide"
+                            loading="lazy"
+                        >
+                        <div class="carousel-caption">
+                            <h1>Global Delivery Available</h1>
+                            <p>From our farm to your doorstep, anywhere in the world</p>
+                            <a href="contact.html" class="btn btn-custom btn-lg">
+                                Contact Us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carousel Controls -->
+                <button 
+                    class="carousel-control-prev" 
+                    type="button" 
+                    data-bs-target="#heroCarousel" 
+                    data-bs-slide="prev"
+                >
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous slide</span>
+                </button>
+                <button 
+                    class="carousel-control-next" 
+                    type="button" 
+                    data-bs-target="#heroCarousel" 
+                    data-bs-slide="next"
+                >
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next slide</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- -------------------------------------------------------------------------
+             CATEGORIES SECTION
+        ------------------------------------------------------------------------- -->
+        <section class="container mb-5" aria-labelledby="categories-heading">
+            <header class="text-center mb-4">
+                <h2 id="categories-heading" class="fw-bold display-6">
+                    Shop By Category
+                </h2>
+            </header>
+            
+            <div class="row g-4">
+                <!-- Category: Cereals -->
+                <div class="col-6 col-md-3">
+                    <a href="products.html?category=cereals" class="cat-card">
+                        <img 
+                            src="images/homecereals.jfif" 
+                            alt="Organic cereals and grains" 
+                            loading="lazy"
+                        >
+                        <div class="cat-title">Cereals</div>
+                    </a>
+                </div>
+                
+                <!-- Category: Pulses -->
+                <div class="col-6 col-md-3">
+                    <a href="products.html?category=pulses" class="cat-card">
+                        <img 
+                            src="images/homepulses.jfif" 
+                            alt="Organic pulses and legumes" 
+                            loading="lazy"
+                        >
+                        <div class="cat-title">Pulses</div>
+                    </a>
+                </div>
+                
+                <!-- Category: Spices -->
+                <div class="col-6 col-md-3">
+                    <a href="products.html?category=spices" class="cat-card">
+                        <img 
+                            src="images/homespices.jfif" 
+                            alt="Organic spices and herbs" 
+                            loading="lazy"
+                        >
+                        <div class="cat-title">Spices</div>
+                    </a>
+                </div>
+                
+                <!-- Category: Oils -->
+                <div class="col-6 col-md-3">
+                    <a href="products.html?category=oils" class="cat-card">
+                        <img 
+                            src="images/homeoils.jfif" 
+                            alt="Organic cooking oils" 
+                            loading="lazy"
+                        >
+                        <div class="cat-title">Oils</div>
+                    </a>
+                </div>
+                
+                <!-- Category: Rice -->
+                <div class="col-6 col-md-3">
+                    <a href="products.html?category=rice" class="cat-card">
+                        <img 
+                            src="images/homerice.jfif" 
+                            alt="Organic rice varieties" 
+                            loading="lazy"
+                        >
+                        <div class="cat-title">Rice</div>
+                    </a>
+                </div>
+                
+                <!-- Category: Wheat -->
+                <div class="col-6 col-md-3">
+                    <a href="products.html?category=wheat" class="cat-card">
+                        <img 
+                            src="images/homewheats.jfif" 
+                            alt="Organic wheat products" 
+                            loading="lazy"
+                        >
+                        <div class="cat-title">Wheat</div>
+                    </a>
+                </div>
+                
+                <!-- Category: Fruit -->
+                <div class="col-6 col-md-3">
+                    <a href="products.html?category=fruit" class="cat-card">
+                        <img 
+                            src="images/homefruits.jfif" 
+                            alt="Organic dried fruits" 
+                            loading="lazy"
+                        >
+                        <div class="cat-title">Fruit</div>
+                    </a>
+                </div>
+                
+                <!-- Category: Agro -->
+                <div class="col-6 col-md-3">
+                    <a href="products.html?category=agro" class="cat-card">
+                        <img 
+                            src="images/homeagro.jfif" 
+                            alt="Agricultural products" 
+                            loading="lazy"
+                        >
+                        <div class="cat-title">Agro</div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- -------------------------------------------------------------------------
+             WHY CHOOSE US SECTION
+        ------------------------------------------------------------------------- -->
+        <section class="bg-white py-5" aria-labelledby="why-us-heading">
+            <div class="container text-center">
+                <header class="mb-5">
+                    <h2 id="why-us-heading" class="fw-bold display-6">
+                        Why Choose Star Organic?
+                    </h2>
+                </header>
+                
+                <div class="row">
+                    <!-- Feature 1 -->
+                    <div class="col-md-4 mb-4 feature-box">
+                        <i class="fas fa-certificate feature-icon fa-3x" aria-hidden="true"></i>
+                        <h3 class="h5 fw-bold mb-2">100% Certified</h3>
+                        <p class="text-muted">Pure organic products from certified farms.</p>
+                    </div>
+                    
+                    <!-- Feature 2 -->
+                    <div class="col-md-4 mb-4 feature-box">
+                        <i class="fas fa-shipping-fast feature-icon fa-3x" aria-hidden="true"></i>
+                        <h3 class="h5 fw-bold mb-2">Global Delivery</h3>
+                        <p class="text-muted">We ship to consumers all around the global market.</p>
+                    </div>
+                    
+                    <!-- Feature 3 -->
+                    <div class="col-md-4 mb-4 feature-box">
+                        <i class="fas fa-hand-holding-heart feature-icon fa-3x" aria-hidden="true"></i>
+                        <h3 class="h5 fw-bold mb-2">Natural Taste</h3>
+                        <p class="text-muted">No chemicals, just the authentic taste of nature.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================================
+         FOOTER
+    ============================================================================ -->
+    <footer role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand Column -->
+                <div class="footer-col">
+                    <a href="index.html" class="footer-brand">
+                        <i class="fas fa-leaf" aria-hidden="true"></i>
+                        Star Organic
+                    </a>
+                    <p>
+                        Delivering the authentic taste of nature to your doorstep since 1988. 
+                        Quality you can trust.
+                    </p>
+                </div>
+                
+                <!-- Quick Links Column -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Social Media Column -->
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Visit our Facebook page">
+                            <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" aria-label="Visit our Instagram profile">
+                            <i class="fab fa-instagram" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" aria-label="Visit our Twitter profile">
+                            <i class="fab fa-twitter" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" aria-label="Visit our LinkedIn page">
+                            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="copyright">
+                <p>&copy; 2024 Star Organic. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================================
+         MODALS & OVERLAYS
+    ============================================================================ -->
+    
+    <!-- Shopping Cart Modal -->
+    <div 
+        class="modal fade" 
+        id="cartModal" 
+        tabindex="-1" 
+        aria-labelledby="cartModalLabel" 
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cartModalLabel">
+                        <i class="fas fa-shopping-cart me-2" aria-hidden="true"></i>
+                        Your Cart
+                    </h5>
+                    <button 
+                        type="button" 
+                        class="btn-close" 
+                        data-bs-dismiss="modal" 
+                        aria-label="Close cart"
+                    ></button>
+                </div>
+                <div class="modal-body" id="cartBody">
+                    <p class="text-center py-4 text-muted">Your cart is empty.</p>
+                </div>
+                <div class="modal-footer">
+                    <div class="me-auto fs-5">
+                        <strong>Total: $<span id="cartTotal">0.00</span></strong>
+                    </div>
+                    <button 
+                        type="button" 
+                        class="btn btn-success" 
+                        onclick="CartModule.placeOrder()"
+                    >
+                        <i class="fas fa-bag-shopping me-1" aria-hidden="true"></i>
+                        Place Order
+                    </button>
+                    <button 
+                        type="button" 
+                        class="btn btn-secondary" 
+                        data-bs-dismiss="modal"
+                    >
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Notification Toast -->
+    <div class="position-fixed top-0 end-0 p-3" style="z-index: 1055">
+        <div 
+            id="orderToast" 
+            class="toast align-items-center text-bg-success border-0" 
+            role="alert" 
+            aria-live="assertive" 
+            aria-atomic="true"
+        >
+            <div class="d-flex">
+                <div class="toast-body" id="orderToastBody"></div>
+                <button 
+                    type="button" 
+                    class="btn-close btn-close-white me-2 m-auto" 
+                    data-bs-dismiss="toast" 
+                    aria-label="Close notification"
+                ></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================================
+         SCRIPTS
+    ============================================================================ -->
+    
+    <!-- Bootstrap 5.3 Bundle -->
+    <script 
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" 
+        integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" 
+        crossorigin="anonymous"
+    ></script>
+    
+    <!-- Custom Cart Module -->
+    <script src="js/cart.js"></script>
+    
+    <!-- Page Initialization -->
+    <script>
+        /**
+         * Initialize application when DOM is fully loaded
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize cart functionality
+            if (typeof CartModule !== 'undefined') {
+                CartModule.init();
+            } else {
+                console.error('CartModule not loaded');
+            }
+            
+            // Initialize Bootstrap tooltips if any
+            const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+            if (tooltipTriggerList.length > 0) {
+                const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2036 @@
+<!-- ========== PRODUCTS.HTML ========== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Star Organic</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.png">
+    
+
+    <!-- External Stylesheets -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css " rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css ">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com ">
+    <link rel="preconnect" href="https://fonts.gstatic.com " crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300 ;400;600&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <style>
+        /* ============================================
+           CSS VARIABLES & GLOBAL RESETS
+           ============================================ */
+        :root {
+            /* Color Palette */
+            --primary-color: #1e3a2f;
+            --secondary-color: #1e7450;
+            --accent-color: #d35400;
+            --light-bg: #fdfbf7;
+            --white: #ffffff;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            
+            /* Design Tokens */
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: 76px;
+        }
+
+        /* ============================================
+           NAVIGATION STYLES
+           ============================================ */
+        .navbar {
+            background: var(--white);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: var(--primary-color) !important;
+            text-decoration: none;
+        }
+
+        .navbar-brand i {
+            color: var(--secondary-color);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #333 !important;
+            margin: 0 10px;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-link:focus {
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link.active {
+            color: var(--primary-color) !important;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .cart-count {
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 12px;
+            margin-left: 5px;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           PAGE HEADER & SECTION TITLES
+           ============================================ */
+        .page-header {
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-bottom: 30px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ============================================
+           SEARCH & FILTER COMPONENTS
+           ============================================ */
+        .search-box {
+            max-width: 400px;
+            margin: 0 auto 2rem;
+        }
+
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            border-radius: 30px;
+            border: 2px solid var(--secondary-color);
+            background: var(--white);
+            color: var(--secondary-color);
+            padding: 8px 20px;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--secondary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* ============================================
+           PRODUCT CARD STYLES
+           ============================================ */
+        .product-card {
+            border-radius: 20px;
+            background: var(--white);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Product Image Wrapper */
+        .product-img-wrapper {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Product Badges */
+        .product-category-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-wishlist {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 36px;
+            height: 36px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border: none;
+        }
+
+        .product-wishlist:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        /* Product Information */
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        .product-price {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .product-price .original-price {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-decoration: line-through;
+            margin-left: 8px;
+            font-weight: 400;
+        }
+
+        .product-rating {
+            color: #f1c40f;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .product-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .product-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 1rem;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .product-meta span i {
+            margin-right: 4px;
+            color: var(--secondary-color);
+        }
+
+        /* ============================================
+           BUTTON STYLES
+           ============================================ */
+        .btn-custom {
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 25px;
+            padding: 10px 24px;
+            border: 2px solid var(--secondary-color);
+            transition: var(--transition);
+            font-weight: 500;
+            width: 100%;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-custom:hover {
+            background: transparent;
+            color: var(--secondary-color);
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 25px;
+            padding: 8px 20px;
+            transition: var(--transition);
+            font-weight: 500;
+            width: 100%;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* ============================================
+           ANIMATION UTILITIES
+           ============================================ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           MODAL STYLES
+           ============================================ */
+        .modal-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            gap: 15px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-price {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-input {
+            width: 60px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 5px;
+        }
+
+        /* ============================================
+           FOOTER STYLES
+           ============================================ */
+        footer {
+            background: #111;
+            color: #aaa;
+            padding: 60px 0 20px;
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            background: #333;
+            color: var(--white);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-brand {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        /* ============================================
+           RESPONSIVE STYLES
+           ============================================ */
+        @media (max-width: 768px) {
+            .filter-container {
+                gap: 5px;
+            }
+
+            .filter-btn {
+                padding: 6px 15px;
+                font-size: 0.9rem;
+            }
+
+            .product-img-wrapper {
+                height: 180px;
+            }
+        }
+
+        /* ============================================
+           ACCESSIBILITY & UTILITY CLASSES
+           ============================================ */
+        *:focus-visible {
+            outline: 3px solid var(--secondary-color);
+            outline-offset: 2px;
+        }
+
+        .d-none {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         NAVIGATION BAR
+         ============================================ -->
+    <nav class="navbar navbar-expand-lg fixed-top" aria-label="Main navigation">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-leaf"></i> Star Organic
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" 
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gallery.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Query & Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="CartModule.openModal(); return false;" aria-label="Shopping cart">
+                            <i class="fas fa-shopping-cart me-1"></i>Cart
+                            <span id="cartCount" class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         MAIN CONTENT AREA
+         ============================================ -->
+    <main>
+        <section id="products" class="py-5">
+            <div class="container">
+                
+                <!-- Page Header -->
+                <div class="page-header text-center">
+                    <h1 class="section-title display-5">Our Product Range</h1>
+                    <p class="text-muted">Discover our premium organic collection</p>
+                </div>
+
+                <!-- Search Box -->
+                <div class="search-box">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0">
+                            <i class="fas fa-search text-muted"></i>
+                        </span>
+                        <input type="text" id="searchInput" class="form-control border-start-0" 
+                               placeholder="Search products..." aria-label="Search products">
+                    </div>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="filter-container" role="group" aria-label="Product filters">
+                    <button class="filter-btn active" data-category="all" onclick="filterProducts('all', this)">All</button>
+                    <button class="filter-btn" data-category="cereals" onclick="filterProducts('cereals', this)">Cereals</button>
+                    <button class="filter-btn" data-category="pulses" onclick="filterProducts('pulses', this)">Pulses</button>
+                    <button class="filter-btn" data-category="spices" onclick="filterProducts('spices', this)">Spices</button>
+                    <button class="filter-btn" data-category="oils" onclick="filterProducts('oils', this)">Oils</button>
+                    <button class="filter-btn" data-category="rice" onclick="filterProducts('rice', this)">Rice</button>
+                    <button class="filter-btn" data-category="wheat" onclick="filterProducts('wheat', this)">Wheat</button>
+                    <button class="filter-btn" data-category="fruit" onclick="filterProducts('fruit', this)">Fruit</button>
+                    <button class="filter-btn" data-category="agro" onclick="filterProducts('agro', this)">Agro</button>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="row g-4" id="productContainer">
+                    
+                    <!-- ============================================
+                         CEREALS CATEGORY (6 Items)
+                         ============================================ -->
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="cereals">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/cereals/Millet (Bajra).jfif" alt="Organic Cereal 1">
+                                <span class="product-category-badge">Cereals</span>
+                                <button class="product-wishlist" aria-label="Add to wishlist">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Millet (Bajra)</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.5)</span>
+                                </div>
+                                <p class="product-price">$10.00</p>
+                                <p class="product-desc">Nutrient-dense pearl millet grains. Traditionally used for hearty flatbreads and winter meals.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 500g</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('cereals-1', 'Millet (Bajra)', 10, 'images/products/cereals-1.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="cereals">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/cereals/Sorghum (Jowar).jfif" alt="Organic Cereal 2">
+                                <span class="product-category-badge">Cereals</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Sorghum (Jowar)</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(5.0)</span>
+                                </div>
+                                <p class="product-price">$10.00</p>
+                                <p class="product-desc">Naturally gluten-free sorghum grain. Ideal for flour and traditional recipes.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 500g</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('cereals-2', 'Sorghum (Jowar)', 10, 'images/products/cereals-2.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="cereals">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/cereals/Maize (Makai).jfif" alt="Organic Cereal 3">
+                                <span class="product-category-badge">Cereals</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Maize (Makai)</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.0)</span>
+                                </div>
+                                <p class="product-price">$10.00</p>
+                                <p class="product-desc">High-grade dried maize kernels. Suitable for food and feed applications.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 750g</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('cereals-3', 'Maize (Makai)', 10, 'images/products/cereals-3.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="cereals">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/cereals/Barley (Jau).jfif" alt="Organic Cereal 4">
+                                <span class="product-category-badge">Cereals</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Barley (Jau)</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.5)</span>
+                                </div>
+                                <p class="product-price">$10.00</p>
+                                <p class="product-desc">Carefully selected barley grains. Ideal for soups, animal feed, and malt use.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 400g</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('cereals-4', 'Barley (Jau)', 10, 'images/products/cereals-4.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="cereals">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/cereals/Oats.jfif" alt="Organic Cereal 5">
+                                <span class="product-category-badge">Cereals</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Oats</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(5.0)</span>
+                                </div>
+                                <p class="product-price">$10.00</p>
+                                <p class="product-desc">Whole natural oat grains. High in fiber and heart-friendly nutrition.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 1kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('cereals-5', 'Oats', 10, 'images/products/cereals-5.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="cereals">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/cereals/Rye.jfif" alt="Organic Cereal 6">
+                                <span class="product-category-badge">Cereals</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Rye</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.5)</span>
+                                </div>
+                                <p class="product-price">$10.00</p>
+                                <p class="product-desc">Clean rye grains. Suitable for specialty flour and baking</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 500g</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('cereals-6', 'Rye', 10, 'images/products/cereals-6.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============================================
+                         PULSES CATEGORY (6 Items)
+                         ============================================ -->
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="pulses">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/pulses/Masoor Dal.jfif" alt="Organic Pulses 1">
+                                <span class="product-category-badge">Pulses</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Masoor Dal</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(5.0)</span>
+                                </div>
+                                <p class="product-price">$12.00</p>
+                                <p class="product-desc">Premium red lentils. Quick-cooking and protein-rich.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 1kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('pulses-1', 'Masoor Dal', 12, 'images/products/pulses-1.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="pulses">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/pulses/Moong Dal.jfif" alt="Organic Pulses 2">
+                                <span class="product-category-badge">Pulses</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Moong Dal</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.5)</span>
+                                </div>
+                                <p class="product-price">$12.00</p>
+                                <p class="product-desc">Clean split green gram. Light, nutritious, and easy to digest.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 1kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('pulses-2', 'Moong Dal', 12, 'images/products/pulses-2.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="pulses">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/pulses/Mash Dal (Urad).jfif" alt="Organic Pulses 3">
+                                <span class="product-category-badge">Pulses</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Mash Dal (Urad)</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.0)</span>
+                                </div>
+                                <p class="product-price">$12.00</p>
+                                <p class="product-desc">High-quality black gram. Ideal for traditional Pakistani dishes.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 1kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('pulses-3', 'Mash Dal (Urad)', 12, 'images/products/pulses-3.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="pulses">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/pulses/Chana Dal.jfif" alt="Organic Pulses 4">
+                                <span class="product-category-badge">Pulses</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Chana Dal</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(5.0)</span>
+                                </div>
+                                <p class="product-price">$12.00</p>
+                                <p class="product-desc">Split chickpeas with rich taste. Perfect for curries and snacks.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 1kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('pulses-4', 'Chana Dal', 12, 'images/products/pulses-4.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="pulses">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/pulses/Kala Chana.jfif" alt="Organic Pulses 5">
+                                <span class="product-category-badge">Pulses</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Kala Chana</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.5)</span>
+                                </div>
+                                <p class="product-price">$12.00</p>
+                                <p class="product-desc">Desi black chickpeas. Naturally high in protein and fiber.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 1kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('pulses-5', 'Kala Chana', 12, 'images/products/pulses-5.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="pulses">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/pulses/Lobia (Cowpeas).jfif" alt="Organic Pulses 6">
+                                <span class="product-category-badge">Pulses</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Lobia (Cowpeas)</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.0)</span>
+                                </div>
+                                <p class="product-price">$12.00</p>
+                                <p class="product-desc">Clean cowpeas. Ideal for salads and stews.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 1kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('pulses-6', 'Lobia (Cowpeas)', 12, 'images/products/pulses-6.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============================================
+                         SPICES CATEGORY (6 Items)
+                         ============================================ -->
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="spices">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/spices/Turmeric.jfif" alt="Organic Spice 1">
+                                <span class="product-category-badge">Spices</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Turmeric</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(5.0)</span>
+                                </div>
+                                <p class="product-price">$8.00</p>
+                                <p class="product-desc">Pure dried turmeric powder. Natural color and strong aroma.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 200g</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('spices-1', 'Turmeric', 8, 'images/products/spices-1.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="spices">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/spices/Red Chili.jfif" alt="Organic Spice 2">
+                                <span class="product-category-badge">Spices</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Red Chili</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.5)</span>
+                                </div>
+                                <p class="product-price">$8.00</p>
+                                <p class="product-desc">Sun-dried red chilies. Bold heat and vibrant color.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 150g</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('spices-2', 'Red Chili', 8, 'images/products/spices-2.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="spices">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/spices/Coriander.jfif" alt="Organic Spice 3">
+                                <span class="product-category-badge">Spices</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Coriander</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.0)</span>
+                                </div>
+                                <p class="product-price">$8.00</p>
+                                <p class="product-desc">Clean whole coriander seeds. Fresh citrus-like aroma.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 200g</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('spices-3', 'Coriander', 8, 'images/products/spices-3.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="spices">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/spices/Cumin.jfif" alt="Organic Spice 4">
+                                <span class="product-category-badge">Spices</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Cumin</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(5.0)</span>
+                                </div>
+                                <p class="product-price">$8.00</p>
+                                <p class="product-desc">Premium cumin seeds. Strong flavor and natural fragrance.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 150g</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('spices-4', 'Cumin', 8, 'images/products/spices-4.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="spices">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/spices/Garam Masala.jfif" alt="Organic Spice 5">
+                                <span class="product-category-badge">Spices</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Garam Masala</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.5)</span>
+                                </div>
+                                <p class="product-price">$8.00</p>
+                                <p class="product-desc">Traditional spice blend. Rich and aromatic seasoning.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 100g</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('spices-5', 'Garam Masala', 8, 'images/products/spices-5.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="spices">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/spices/Black Pepper.jfif" alt="Organic Spice 6">
+                                <span class="product-category-badge">Spices</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Black Pepper</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.0)</span>
+                                </div>
+                                <p class="product-price">$8.00</p>
+                                <p class="product-desc">Whole black peppercorns. Sharp heat and intense flavor.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 50g</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('spices-6', 'Black Pepper', 8, 'images/products/spices-6.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============================================
+                         OILS CATEGORY (6 Items)
+                         ============================================ -->
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="oils">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/oils/Mustard Oil.jfif" alt="Organic Oil 1">
+                                <span class="product-category-badge">Oils</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Mustard Oil</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(5.0)</span>
+                                </div>
+                                <p class="product-price">$15.00</p>
+                                <p class="product-desc">Cold-pressed mustard oil. Strong aroma and traditional flavor.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 500ml</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('oils-1', 'Mustard Oil', 15, 'images/products/oils-1.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="oils">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/oils/Sunflower Oil.jfif" alt="Organic Oil 2">
+                                <span class="product-category-badge">Oils</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Sunflower Oil</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.5)</span>
+                                </div>
+                                <p class="product-price">$15.00</p>
+                                <p class="product-desc">Light refined sunflower oil. Ideal for daily cooking.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 750ml</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('oils-2', 'Sunflower Oil', 15, 'images/products/oils-2.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="oils">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/oils/Canola Oil.jfif" alt="Organic Oil 3">
+                                <span class="product-category-badge">Oils</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Canola Oil</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.0)</span>
+                                </div>
+                                <p class="product-price">$15.00</p>
+                                <p class="product-desc">Low saturated fat cooking oil. Neutral taste and healthy choice.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 1L</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('oils-3', 'Canola Oil', 15, 'images/products/oils-3.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="oils">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/oils/Soybean Oil.jfif" alt="Organic Oil 4">
+                                <span class="product-category-badge">Oils</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Soybean Oil</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(5.0)</span>
+                                </div>
+                                <p class="product-price">$15.00</p>
+                                <p class="product-desc">Refined soybean oil. Suitable for frying and baking.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 500ml</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('oils-4', 'Soybean Oil', 15, 'images/products/oils-4.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="oils">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/oils/Palm Oil.jfif" alt="Organic Oil 5">
+                                <span class="product-category-badge">Oils</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Palm Oil</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.5)</span>
+                                </div>
+                                <p class="product-price">$15.00</p>
+                                <p class="product-desc">High-stability cooking oil. Widely used in food processing.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 1L</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('oils-5', 'Palm Oil', 15, 'images/products/oils-5.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="oils">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/oils/Coconut Oil.jfif" alt="Organic Oil 6">
+                                <span class="product-category-badge">Oils</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Coconut Oil</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.0)</span>
+                                </div>
+                                <p class="product-price">$15.00</p>
+                                <p class="product-desc">Pure coconut oil. Naturally aromatic and multipurpose use.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 1L</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('oils-6', 'Coconut Oil', 15, 'images/products/oils-6.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============================================
+                         RICE CATEGORY (6 Items)
+                         ============================================ -->
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="rice">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/rice/Super Basmati.jfif" alt="Organic Rice 1">
+                                <span class="product-category-badge">Rice</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Super Basmati</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(5.0)</span>
+                                </div>
+                                <p class="product-price">$20.00</p>
+                                <p class="product-desc">Long-grain aromatic basmati rice. Extra fluffy after cooking.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 5kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('rice-1', 'Super Basmati', 20, 'images/products/rice-1.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="rice">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/rice/Basmati 386.jfif" alt="Organic Rice 2">
+                                <span class="product-category-badge">Rice</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Basmati 386</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.5)</span>
+                                </div>
+                                <p class="product-price">$20.00</p>
+                                <p class="product-desc">Premium export-quality basmati. Naturally fragrant grains.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 2kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('rice-2', 'Basmati 386', 20, 'images/products/rice-2.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="rice">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/rice/PK-386 Rice.jfif" alt="Organic Rice 3">
+                                <span class="product-category-badge">Rice</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">PK-386 Rice</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.0)</span>
+                                </div>
+                                <p class="product-price">$20.00</p>
+                                <p class="product-desc">Fine long-grain rice. Ideal for daily meals</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 2kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('rice-3', 'PK-386 Rice', 20, 'images/products/rice-3.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="rice">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/rice/Sella Rice.jfif" alt="Organic Rice 4">
+                                <span class="product-category-badge">Rice</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Sella Rice</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(5.0)</span>
+                                </div>
+                                <p class="product-price">$20.00</p>
+                                <p class="product-desc">Parboiled basmati rice. Non-sticky and firm texture.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 5kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('rice-4', 'Sella Rice', 20, 'images/products/rice-4.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="rice">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/rice/Brown Rice.jfif" alt="Organic Rice 5">
+                                <span class="product-category-badge">Rice</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Brown Rice</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.5)</span>
+                                </div>
+                                <p class="product-price">$20.00</p>
+                                <p class="product-desc">Whole grain rice. Naturally rich in fiber.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 1kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('rice-5', 'Brown Rice', 20, 'images/products/rice-5.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="rice">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/rice/White Broken Rice.jfif" alt="Organic Rice 6">
+                                <span class="product-category-badge">Rice</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">White Broken Rice</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.0)</span>
+                                </div>
+                                <p class="product-price">$20.00</p>
+                                <p class="product-desc">Clean broken rice grains. Suitable for porridge and processing.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 1kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('rice-6', 'White Broken Rice', 20, 'images/products/rice-6.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============================================
+                         WHEAT CATEGORY (6 Items)
+                         ============================================ -->
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="wheat">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/wheats/Hard Red Winter Wheat.jfif" alt="Organic Wheat 1">
+                                <span class="product-category-badge">Wheat</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Hard Red Winter Wheat</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(5.0)</span>
+                                </div>
+                                <p class="product-price">$10.00</p>
+                                <p class="product-desc">High-protein winter wheat. Ideal for bread flour and all-purpose milling.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 2kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('wheat-1', 'Hard Red Winter Wheat', 10, 'images/products/wheat-1.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="wheat">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/wheats/Hard Red Spring Wheat.jfif" alt="Organic Wheat 2">
+                                <span class="product-category-badge">Wheat</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Hard Red Spring Wheat</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.5)</span>
+                                </div>
+                                <p class="product-price">$10.00</p>
+                                <p class="product-desc">Premium high-gluten wheat. Excellent for strong bread and artisan baking.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 1kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('wheat-2', 'Hard Red Spring Wheat', 10, 'images/products/wheat-2.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="wheat">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/wheats/Soft Red Winter Wheat.jfif" alt="Organic Wheat 3">
+                                <span class="product-category-badge">Wheat</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Soft Red Winter Wheat</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.0)</span>
+                                </div>
+                                <p class="product-price">$10.00</p>
+                                <p class="product-desc">Low-protein wheat variety. Suitable for cakes, biscuits, and pastries.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 2kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('wheat-3', 'Soft Red Winter Wheat', 10, 'images/products/wheat-3.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="wheat">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/wheats/Hard White Wheat.jfif" alt="Organic Wheat 4">
+                                <span class="product-category-badge">Wheat</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Hard White Wheat</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(5.0)</span>
+                                </div>
+                                <p class="product-price">$10.00</p>
+                                <p class="product-desc">Light-colored hard wheat. Ideal for whole wheat bread and flatbreads.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 1kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('wheat-4', 'Hard White Wheat', 10, 'images/products/wheat-4.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="wheat">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/wheats/Soft White Wheat.jfif" alt="Organic Wheat 5">
+                                <span class="product-category-badge">Wheat</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Soft White Wheat</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.5)</span>
+                                </div>
+                                <p class="product-price">$10.00</p>
+                                <p class="product-desc">Soft-textured white wheat. Perfect for crackers, noodles, and confectionery products.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 2kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('wheat-5', 'Soft White Wheat', 10, 'images/products/wheat-5.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="wheat">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/wheats/Durum Wheat.jfif" alt="Organic Wheat 6">
+                                <span class="product-category-badge">Wheat</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Durum Wheat</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.0)</span>
+                                </div>
+                                <p class="product-price">$10.00</p>
+                                <p class="product-desc">Extra-hard wheat variety. Primarily used for pasta, semolina, and couscous production.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 1kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('wheat-6', 'Durum Wheat', 10, 'images/products/wheat-6.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============================================
+                         FRUIT CATEGORY (6 Items)
+                         ============================================ -->
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="fruit">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/fruits/Mango.jfif" alt="Organic Fruit 1">
+                                <span class="product-category-badge">Fruit</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Mango</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(5.0)</span>
+                                </div>
+                                <p class="product-price">$14.00</p>
+                                <p class="product-desc">Naturally sweet Pakistani mangoes. Juicy and aromatic.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 500g</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('fruit-1', ' Mango', 14, 'images/products/fruit-1.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="fruit">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/fruits/Apple.jfif" alt="Organic Fruit 2">
+                                <span class="product-category-badge">Fruit</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Apple</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.5)</span>
+                                </div>
+                                <p class="product-price">$14.00</p>
+                                <p class="product-desc">Fresh farm-grown apples. Crisp texture and natural sweetness.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 400g</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('fruit-2', 'Apple', 14, 'images/products/fruit-2.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="fruit">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/fruits/Banana.jfif" alt="Organic Fruit 3">
+                                <span class="product-category-badge">Fruit</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Banana</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.0)</span>
+                                </div>
+                                <p class="product-price">$14.00</p>
+                                <p class="product-desc">Farm-fresh bananas. Soft, sweet, and energy-rich.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 500g</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('fruit-3', 'Banana', 14, 'images/products/fruit-3.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="fruit">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/fruits/Kinnow Orange.jfif" alt="Organic Fruit 4">
+                                <span class="product-category-badge">Fruit</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Kinnow Orange</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(5.0)</span>
+                                </div>
+                                <p class="product-price">$14.00</p>
+                                <p class="product-desc">Juicy citrus fruit. Naturally rich in vitamin C.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 1kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('fruit-4', 'Kinnow Orange', 14, 'images/products/fruit-4.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="fruit">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/fruits/Dates.jfif" alt="Organic Fruit 5">
+                                <span class="product-category-badge">Fruit</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Dates</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.5)</span>
+                                </div>
+                                <p class="product-price">$14.00</p>
+                                <p class="product-desc">Premium Pakistani dates. Naturally sweet with no added sugar.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 500g</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('fruit-5', 'Dates', 14, 'images/products/fruit-5.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="fruit">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/fruits/Grapes.jfif" alt="Organic Fruit 6">
+                                <span class="product-category-badge">Fruit</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Grapes</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.0)</span>
+                                </div>
+                                <p class="product-price">$14.00</p>
+                                <p class="product-desc">Fresh seedless grapes. Juicy and naturally sweet.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 400g</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('fruit-6', 'Grapes', 14, 'images/products/fruit-6.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============================================
+                         AGRO CATEGORY (6 Items)
+                         ============================================ -->
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="agro">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/agro/Cotton.jfif" alt="Agro Product 1">
+                                <span class="product-category-badge">Agro</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Cotton</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(5.0)</span>
+                                </div>
+                                <p class="product-price">$18.00</p>
+                                <p class="product-desc">High-grade raw cotton. Suitable for textile manufacturing.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 10kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('agro-1', 'Cotton', 18, 'images/products/agro-1.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="agro">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/agro/Sugarcane.jfif" alt="Agro Product 2">
+                                <span class="product-category-badge">Agro</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Sugarcane</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.5)</span>
+                                </div>
+                                <p class="product-price">$18.00</p>
+                                <p class="product-desc">Fresh harvested sugarcane. High natural sugar content.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 20 packs</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('agro-2', 'Sugarcane', 18, 'images/products/agro-2.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="agro">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/agro/Tobacco.jfif" alt="Agro Product 3">
+                                <span class="product-category-badge">Agro</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Tobacco</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.0)</span>
+                                </div>
+                                <p class="product-price">$18.00</p>
+                                <p class="product-desc">Dried tobacco leaves. Processed for commercial use.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 5kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('agro-3', 'Tobacco', 18, 'images/products/agro-3.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="agro">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/agro/Potatoes.jfif" alt="Agro Product 4">
+                                <span class="product-category-badge">Agro</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Potatoes</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(5.0)</span>
+                                </div>
+                                <p class="product-price">$18.00</p>
+                                <p class="product-desc">Farm-fresh potatoes. Uniform size and good shelf life.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 2kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('agro-4', 'Potatoes', 18, 'images/products/agro-4.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="agro">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/agro/Onions.jfif" alt="Agro Product 5">
+                                <span class="product-category-badge">Agro</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Onions</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.5)</span>
+                                </div>
+                                <p class="product-price">$18.00</p>
+                                <p class="product-desc">Fresh red onions. Strong flavor and long storage quality.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 20L</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('agro-5', 'Onions', 18, 'images/products/agro-5.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 col-xl-3 product-item" data-category="agro">
+                        <div class="product-card h-100">
+                            <div class="product-img-wrapper">
+                                <img src="images/products/agro/Tomatoes.jfif" alt="Agro Product 6">
+                                <span class="product-category-badge">Agro</span>
+                                <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="product-info">
+                                <h5 class="product-title">Tomatoes</h5>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                    <span style="color: var(--text-light); font-size: 0.8rem;">(4.0)</span>
+                                </div>
+                                <p class="product-price">$18.00</p>
+                                <p class="product-desc">Fresh ripe tomatoes. Juicy texture and vibrant color.</p>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-check-circle"></i> Organic</span>
+                                    <span><i class="fas fa-box"></i> 5kg</span>
+                                </div>
+                                <button class="btn btn-custom" onclick="addToCart('agro-6', 'Tomatoes', 18, 'images/products/agro-6.jpg')">
+                                    <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <!-- No Results Message -->
+                <div id="noResults" class="text-center py-5 d-none">
+                    <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                    <h4>No products found</h4>
+                    <p class="text-muted">Try adjusting your search or filter</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================
+         FOOTER SECTION
+         ============================================ -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-brand"><i class="fas fa-leaf"></i> Star Organic</a>
+                    <p>Delivering the authentic taste of nature to your doorstep since 1988. Quality you can trust.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 20px; border-top: 1px solid #222;">
+                <p>&copy; 2024 Star Organic. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         CART MODAL
+         ============================================ -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cartModalLabel"><i class="fas fa-shopping-cart me-2"></i>Your Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="cartBody">
+                    <p class="text-center py-4 text-muted">Your cart is empty.</p>
+                </div>
+                <div class="modal-footer">
+                    <div class="me-auto fs-5"><strong>Total: $<span id="cartTotal">0.00</span></strong></div>
+                    <button type="button" class="btn btn-success" onclick="CartModule.placeOrder()">
+                        <i class="fas fa-bag-shopping me-1"></i> Place Order
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         TOAST NOTIFICATION
+         ============================================ -->
+    <div class="position-fixed top-0 end-0 p-3" style="z-index: 1055">
+        <div id="orderToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="orderToastBody"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT FILES
+         ============================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js "></script>
+    <script src="js/cart.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        /**
+         * Filter Products by Category
+         * @param {string} category - The category to filter by
+         * @param {HTMLElement} btn - The button element that triggered the filter
+         */
+        function filterProducts(category, btn) {
+            // Update active button state
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            // Filter product items
+            const items = document.querySelectorAll('.product-item');
+            let visibleCount = 0;
+            
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.classList.remove('d-none');
+                    visibleCount++;
+                } else {
+                    item.classList.add('d-none');
+                }
+            });
+            
+            // Show/hide no results message
+            const noResults = document.getElementById('noResults');
+            if (visibleCount === 0) {
+                noResults.classList.remove('d-none');
+            } else {
+                noResults.classList.add('d-none');
+            }
+        }
+
+        /**
+         * Search Products
+         * Filters products based on user input in the search box
+         */
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase();
+            const items = document.querySelectorAll('.product-item');
+            let visibleCount = 0;
+            
+            items.forEach(item => {
+                const title = item.querySelector('.product-title').textContent.toLowerCase();
+                const desc = item.querySelector('.product-desc').textContent.toLowerCase();
+                
+                if (title.includes(query) || desc.includes(query)) {
+                    item.classList.remove('d-none');
+                    visibleCount++;
+                } else {
+                    item.classList.add('d-none');
+                }
+            });
+            
+            const noResults = document.getElementById('noResults');
+            if (visibleCount === 0) {
+                noResults.classList.remove('d-none');
+            } else {
+                noResults.classList.add('d-none');
+            }
+        });
+
+        /**
+         * Add to Cart Wrapper Function
+         * Prepares product data and passes it to CartModule
+         * @param {string} id - Product ID
+         * @param {string} name - Product name
+         * @param {number} price - Product price
+         * @param {string} image - Product image URL
+         */
+        function addToCart(id, name, price, image) {
+            const product = { 
+                id: id, 
+                name: name, 
+                price: parseFloat(price), 
+                image: image
+            };
+            CartModule.addItem(product);
+        }
+
+        /**
+         * Initialize on DOM Content Loaded
+         * Sets up cart module and checks for URL parameters
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            CartModule.init();
+            
+            // Check for category parameter in URL
+            const params = new URLSearchParams(window.location.search);
+            const category = params.get('category');
+            if (category) {
+                const btn = document.querySelector(`[data-category="${category}"]`);
+                if (btn) filterProducts(category, btn);
+            }
+        });
+    </script>
+</body>
+</html>
